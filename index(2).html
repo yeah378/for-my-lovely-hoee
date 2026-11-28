@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Please Don't Be Mad At Me ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --pink:#ffb6ce;
+  --light:#fff0f5;
+  --dark:#a94f76;
+  --text:#80536a;
+  --white:#fffafd;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  padding:20px 13px;
+  background:linear-gradient(145deg,#ffe4ee,#fff5f8,#fce0ec);
+  color:var(--text);
+  font-family:Nunito,sans-serif;
+  overflow-x:hidden;
+}
+
+body:before {
+  content:"♡  ✿  ♡  ˚  ♡  ✿  ♡";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.12;
+  font-size:30px;
+  word-spacing:30px;
+  line-height:100px;
+  z-index:0;
+}
+
+.wrap {
+  max-width:650px;
+  margin:auto;
+  position:relative;
+  z-index:1;
+}
+
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1px;
+  color:#bd7795;
+  margin:5px 3px 15px;
+}
+
+.pill {
+  background:#fff9fc;
+  border:1px solid #f5c6d8;
+  padding:7px 12px;
+  border-radius:30px;
+}
+
+.card {
+  background:rgba(255,250,253,.94);
+  border:2px solid white;
+  border-radius:27px;
+  padding:25px 21px;
+  box-shadow:0 12px 35px #d78eac30;
+}
+
+.hero { text-align:center; }
+
+.bear {
+  font-size:78px;
+  display:block;
+  animation:bob 2s infinite ease-in-out;
+}
+
+@keyframes bob {
+  50% { transform:translateY(-8px) rotate(3deg); }
+}
+
+h1 {
+  font-size:clamp(29px,7vw,44px);
+  line-height:1.1;
+  color:#c66d94;
+  margin:10px 0;
+}
+
+h2 {
+  font-size:23px;
+  color:#bd6c91;
+  margin:5px 0 8px;
+}
+
+p {
+  line-height:1.8;
+  font-size:14px;
+}
+
+.small {
+  font-size:12px;
+  color:#b88ba0;
+}
+
+.progress {
+  height:8px;
+  background:#f7dce7;
+  border-radius:20px;
+  margin:20px 0 7px;
+  overflow:hidden;
+}
+
+.bar {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#ff9fbe,#d89bda);
+  transition:.4s;
+}
+
+.meta {
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  color:#b88ba0;
+  font-weight:900;
+}
+
+.section { margin-top:22px; }
+
+.hidden { display:none!important; }
+
+.message {
+  background:#fff0f6;
+  border:1px dashed #e9a8c3;
+  border-radius:17px;
+  padding:17px;
+  margin:15px 0;
+  font-size:14px;
+  line-height:1.9;
+  color:#8b526d;
+}
+
+.choices {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:14px;
+}
+
+button {
+  font-family:inherit;
+  cursor:pointer;
+  border:1.5px solid #f1c3d5;
+  background:#fff7fa;
+  color:#a65c7e;
+  border-radius:15px;
+  padding:13px 12px;
+  font-size:13px;
+  font-weight:800;
+  transition:.18s;
+  min-height:48px;
+}
+
+button:hover {
+  transform:translateY(-2px);
+  background:#ffe8f1;
+  border-color:#e99cba;
+}
+
+button.selected {
+  background:#fbd8e6;
+  border:2px solid #d67ca2;
+}
+
+button:disabled {
+  cursor:not-allowed;
+  opacity:.45;
+  transform:none;
+}
+
+.primary {
+  background:#e990b1;
+  color:white;
+  border:0;
+}
+
+.primary:hover { background:#d77b9f; }
+
+.secondary { background:white; }
+
+.nav {
+  display:flex;
+  gap:10px;
+  margin-top:22px;
+}
+
+.nav button { flex:1; }
+
+.note {
+  background:#fff7fa;
+  border-left:4px solid #e9a0bd;
+  border-radius:0 13px 13px 0;
+  padding:13px;
+  margin-top:15px;
+  font-size:13px;
+  line-height:1.7;
+}
+
+.hearts {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin:20px 0;
+  flex-wrap:wrap;
+}
+
+.heart {
+  font-size:35px;
+  border:0;
+  background:none;
+  padding:5px;
+  min-height:0;
+  color:#f2a5c1;
+  animation:bob 2s infinite;
+}
+
+.heart:hover {
+  background:none;
+  transform:scale(1.2);
+}
+
+.heart.found { color:#e45c94; }
+
+.counter {
+  text-align:center;
+  font-weight:900;
+  color:#c66d94;
+}
+
+.final {
+  text-align:left;
+  font-size:14px;
+  line-height:2;
+}
+
+.final strong { color:#c45e8b; }
+
+.footer {
+  text-align:center;
+  font-size:10px;
+  color:#c08da5;
+  margin:17px;
+}
+
+.secret {
+  background:#fff0f6;
+  border-radius:15px;
+  padding:14px;
+  margin:14px 0;
+  text-align:center;
+}
+
+@media(max-width:480px) {
+  .choices { grid-template-columns:1fr; }
+  .card { padding:21px 16px; }
+  .nav { flex-direction:column; }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<div class="top">
+  <span>♡ APOLOGY LETTER ♡</span>
+  <span class="pill">made with love</span>
+</div>
+
+<main class="card">
+
+<div class="progress">
+  <div class="bar" id="bar"></div>
+</div>
+
+<div class="meta">
+  <span id="part">PART 01 / 08</span>
+  <span id="percent">0%</span>
+</div>
+
+<!-- PART 1 -->
+<section class="section hero" id="s1">
+  <span class="bear">🧸</span>
+  <div class="small">a little something for you...</div>
+
+  <h1>PLEASE DON'T<br>BE MAD AT ME :(</h1>
+
+  <p>
+    i made this little website because one simple sorry
+    doesn't feel enough.
+  </p>
+
+  <div class="message">
+    hiiii sweetheart. before you do anything,
+    please read everything first. i have a lot of
+    things to say, and yes, i'm very very sorry.
+  </div>
+
+  <button class="primary" style="width:100%" onclick="go(2)">
+    open my apology ♡
+  </button>
+</section>
+
+<!-- PART 2 -->
+<section class="section hidden" id="s2">
+  <span class="bear">🥺</span>
+  <h2>first of all...</h2>
+
+  <p>
+    I'm sooo sorry for my late reply. I know I've been
+    taking forever to answer you, and I know that
+    wasn't nice of me.
+  </p>
+
+  <div class="message">
+    I should've told you what was going on instead of
+    leaving you waiting. I don't want you to think that
+    I don't care, because I really do. Your messages
+    matter to me, your time matters to me, and you
+    matter to me. I'm sorry for making you feel otherwise.
+  </div>
+
+  <p>and i have a tiny question...</p>
+
+  <div class="choices" id="q1">
+    <button onclick="choose(this,'q1')">are you still mad? :(</button>
+    <button onclick="choose(this,'q1')">a little bit, yes.</button>
+    <button onclick="choose(this,'q1')">maybe just a little.</button>
+    <button onclick="choose(this,'q1')">i'm listening, continue.</button>
+  </div>
+
+  <div class="nav">
+    <button onclick="go(1)">← back</button>
+    <button class="primary" onclick="go(3)">next please ♡</button>
+  </div>
+</section>
+
+<!-- PART 3 -->
+<section class="section hidden" id="s3">
+  <span class="bear">🎀</span>
+  <h2>I'll be a good girl next time.</h2>
+
+  <p>and i mean it. i don't want to keep repeating the same mistake.</p>
+
+  <div class="message">
+    I'll be a much better good girl next timeee.
+    I'll try to reply more thoughtfully, tell you when
+    I'm busy, and communicate when I need some time.
+    I don't want you to keep guessing whether I'm
+    ignoring you or not.
+  </div>
+
+  <p>choose the promises you want from me. you can select more than one!</p>
+
+  <div class="choices" id="promises">
+    <button onclick="toggle(this)">♡ reply more thoughtfully</button>
+    <button onclick="toggle(this)">♡ tell you when i'm busy</button>
+    <button onclick="toggle(this)">♡ communicate better</button>
+    <button onclick="toggle(this)">♡ make more time for you</button>
+    <button onclick="toggle(this)">♡ no unexplained silence</button>
+    <button onclick="toggle(this)">♡ listen to your feelings</button>
+  </div>
+
+  <div class="note" id="promiseCount">0 promises selected ♡</div>
+
+  <div class="nav">
+    <button onclick="go(2)">← back</button>
+    <button class="primary" onclick="go(4)">i promise ♡</button>
+  </div>
+</section>
+
+<!-- PART 4 -->
+<section class="section hidden" id="s4">
+  <span class="bear">💗</span>
+  <h2>can i tell you something?</h2>
+
+  <div class="message">
+    I just belong to you in the way that I choose you.
+    I want to give you my time, attention, affection,
+    and all the little things that make you feel appreciated.
+    I love talking to you, hearing your random stories,
+    and knowing about your day.
+
+    <br><br>
+
+    I'm yours, and I want to make you feel wanted too.
+    I don't want you to feel like you're asking for too
+    much just because you want a reply.
+  </div>
+
+  <p>now choose what you want to hear...</p>
+
+  <div class="choices" id="affection">
+    <button onclick="choose(this,'affection')">tell me you miss me.</button>
+    <button onclick="choose(this,'affection')">give me extra attention.</button>
+    <button onclick="choose(this,'affection')">say something sweet.</button>
+    <button onclick="choose(this,'affection')">all of the above.</button>
+  </div>
+
+  <div class="nav">
+    <button onclick="go(3)">← back</button>
+    <button class="primary" onclick="go(5)">keep going ♡</button>
+  </div>
+</section>
+
+<!-- PART 5 -->
+<section class="section hidden" id="s5">
+  <span class="bear">🐻‍❄️</span>
+  <h2>your very sorry bitch.</h2>
+
+  <div class="message">
+    I'm your bitch, okayyy? Your very sorry,
+    very clingy, very guilty bitch. I know I messed up,
+    and I'm not even trying to deny it.
+
+    <br><br>
+
+    I don't want to just throw cute words at you and
+    expect everything to be fine. I want to actually
+    show you that I can do better. You deserve honesty,
+    effort, and consideration.
+  </div>
+
+  <p>how many hearts can you collect? tap all five! ♡</p>
+
+  <div class="hearts" id="heartGame">
+    <button class="heart" onclick="heart(this)">♡</button>
+    <button class="heart" onclick="heart(this)">♡</button>
+    <button class="heart" onclick="heart(this)">♡</button>
+    <button class="heart" onclick="heart(this)">♡</button>
+    <button class="heart" onclick="heart(this)">♡</button>
+  </div>
+
+  <div class="counter" id="heartCount">
+    0 / 5 hearts collected
+  </div>
+
+  <div class="nav">
+    <button onclick="go(4)">← back</button>
+    <button class="primary" id="heartNext" disabled onclick="go(6)">
+      unlock next part ♡
+    </button>
+  </div>
+</section>
+
+<!-- PART 6 -->
+<section class="section hidden" id="s6">
+  <span class="bear">💌</span>
+  <h2>how are we doing?</h2>
+
+  <p>
+    i want to understand how you feel.
+    choose the answer that fits you best.
+  </p>
+
+  <div class="choices" id="feelings">
+    <button onclick="choose(this,'feelings')">i'm still annoyed.</button>
+    <button onclick="choose(this,'feelings')">i felt ignored.</button>
+    <button onclick="choose(this,'feelings')">i just wanted an explanation.</button>
+    <button onclick="choose(this,'feelings')">i'm okay now.</button>
+    <button onclick="choose(this,'feelings')">i need a little time.</button>
+    <button onclick="choose(this,'feelings')">i don't know yet.</button>
+  </div>
+
+  <div class="note" id="feelingNote">
+    whatever you feel, i'll respect it. ♡
+  </div>
+
+  <div class="nav">
+    <button onclick="go(5)">← back</button>
+    <button class="primary" onclick="go(7)">continue ♡</button>
+  </div>
+</section>
+
+<!-- PART 7 -->
+<section class="section hidden" id="s7">
+  <span class="bear">🌷</span>
+  <h2>one last question...</h2>
+
+  <p>what would you like to happen next?</p>
+
+  <div class="choices" id="endingChoice">
+    <button onclick="setEnding('forgiven',this)">okay, i forgive you. ♡</button>
+    <button onclick="setEnding('chance',this)">one more chance.</button>
+    <button onclick="setEnding('mad',this)">i'm still mad, sorry.</button>
+    <button onclick="setEnding('time',this)">i need some time first.</button>
+  </div>
+
+  <div class="note" id="endingPreview">
+    pick your answer, sweetheart.
+  </div>
+
+  <div class="nav">
+    <button onclick="go(6)">← back</button>
+    <button class="primary" onclick="finish()">open final letter ♡</button>
+  </div>
+</section>
+
+<!-- PART 8 -->
+<section class="section hidden" id="s8">
+  <span class="bear">💗</span>
+  <h2 id="finalTitle">my final message...</h2>
+
+  <div class="final" id="finalLetter"></div>
+
+  <div class="secret">
+    <div class="small">A LITTLE SECRET MESSAGE</div>
+
+    <button class="primary" onclick="reveal()">
+      open the secret ♡
+    </button>
+
+    <p id="secretText" class="hidden">
+      if i could send you a thousand little notes saying sorry,
+      i probably would. but i'll try my best to show it instead.
+      i care about youuu. ♡
+    </p>
+  </div>
+
+  <button class="primary" style="width:100%;margin-top:12px" onclick="copyLetter()">
+    copy my apology ♡
+  </button>
+
+  <div class="note" id="copyStatus">
+    made with a lot of sorrys and love.
+  </div>
+
+  <div class="nav">
+    <button onclick="restart()">↻ read again</button>
+    <button onclick="restart()">start over ♡</button>
+  </div>
+</section>
+
+</main>
+
+<div class="footer">
+  made with ♡, teddy bears & too many apologies
+</div>
+
+</div>
+
+<script>
+let current = 1;
+let promiseList = [];
+let ending = '';
+let feeling = '';
+let affection = '';
+let hearts = 0;
+
+function go(n) {
+  if (n < 1 || n > 8) return;
+
+  const oldSection = document.getElementById('s' + current);
+  const newSection = document.getElementById('s' + n);
+
+  if (!oldSection || !newSection) return;
+
+  oldSection.classList.add('hidden');
+  newSection.classList.remove('hidden');
+
+  current = n;
+
+  document.getElementById('bar').style.width =
+    ((n - 1) / 7 * 100) + '%';
+
+  document.getElementById('part').textContent =
+    'PART 0' + n + ' / 08';
+
+  document.getElementById('percent').textContent =
+    Math.round((n - 1) / 7 * 100) + '%';
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+
+function choose(btn, id) {
+  document.querySelectorAll('#' + id + ' button')
+    .forEach(b => b.classList.remove('selected'));
+
+  btn.classList.add('selected');
+
+  if (id === 'feelings') {
+    feeling = btn.textContent;
+
+    document.getElementById('feelingNote').textContent =
+      "thank you for telling me. i want to understand you, not argue with you. ♡";
+  }
+
+  if (id === 'affection') {
+    affection = btn.textContent;
+  }
+}
+
+function toggle(btn) {
+  btn.classList.toggle('selected');
+
+  const value = btn.textContent;
+
+  if (promiseList.includes(value)) {
+    promiseList = promiseList.filter(x => x !== value);
+  } else {
+    promiseList.push(value);
+  }
+
+  document.getElementById('promiseCount').textContent =
+    promiseList.length + ' promises selected ♡';
+}
+
+function heart(btn) {
+  if (btn.classList.contains('found')) return;
+
+  btn.classList.add('found');
+  btn.textContent = '♥';
+
+  hearts++;
+
+  document.getElementById('heartCount').textContent =
+    hearts + ' / 5 hearts collected';
+
+  if (hearts === 5) {
+    document.getElementById('heartNext').disabled = false;
+
+    document.getElementById('heartCount').textContent =
+      'YAYYY! all hearts collected! ♡';
+  }
+}
+
+function setEnding(value, btn) {
+  ending = value;
+
+  document.querySelectorAll('#endingChoice button')
+    .forEach(b => b.classList.remove('selected'));
+
+  btn.classList.add('selected');
+
+  const messages = {
+    forgiven: "YOU FORGAVE ME?! i promise i will appreciate that and keep showing you effort. ♡",
+
+    chance: "one more chance? i'll try my best to make it count. thank you for hearing me out.",
+
+    mad: "that's okay. i understand that you're still upset, and i won't force you to forgive me.",
+
+    time: "take all the time you need. i'll respect your space and won't pressure you."
+  };
+
+  document.getElementById('endingPreview').textContent =
+    messages[value];
+}
+
+function finish() {
+  if (!ending) {
+    alert('choose your answer first, please ♡');
+    return;
+  }
+
+  const promises = promiseList.length
+    ? promiseList.join(', ')
+    : 'communicate more clearly and be more thoughtful';
+
+  const title = {
+    forgiven: 'YOU FORGAVE ME?! ♡',
+    chance: 'ONE MORE CHANCE...',
+    mad: 'I UNDERSTAND, SWEETHEART.',
+    time: 'TAKE YOUR TIME. ♡'
+  };
+
+  const endText = {
+    forgiven: "Thank you for forgiving me. I won't take your kindness for granted.",
+
+    chance: "Thank you for giving me another chance. I want to prove that I can do better.",
+
+    mad: "I know you're still mad, and that's okay. You don't have to pretend everything is fine.",
+
+    time: "I'll give you the time you need. You don't have to rush your feelings for me."
+  };
+
+  document.getElementById('finalTitle').textContent =
+    title[ending];
+
+  const safePromises = escapeHTML(promises);
+  const safeFeeling = escapeHTML(
+    feeling || 'you can tell me how you feel whenever you are ready'
+  );
+
+  document.getElementById('finalLetter').innerHTML = `
+    <p>I'm <strong>so, so sorry</strong> for replying late. I know I should've communicated better instead of leaving you waiting. I never wanted you to feel ignored or unimportant.</p>
+
+    <p>I'll be a better <strong>good girl</strong> next timeee. I want to be more thoughtful, more understanding, and more careful with your feelings. I know that saying sorry is easy, but showing real effort is what matters.</p>
+
+    <p>I just belong to you in the way that I choose you. I want to give you my time, attention, affection, and all the little things that make you feel loved. I'm yours, and I want you to feel appreciated too.</p>
+
+    <p>I'm your very sorry <strong>bitch</strong>, and I'm genuinely sorry for making you upset. I don't want to keep making excuses. I want to learn from this and do better.</p>
+
+    <p>I'll work on: <strong>${safePromises}</strong>.</p>
+
+    <p>I hear you saying: <strong>${safeFeeling}</strong>. I care about how you feel, even if it takes time for us to talk about it.</p>
+
+    <p><strong>${endText[ending]}</strong></p>
+
+    <p>I care about you a lot. I'm sorry, sweetheart. I hope I can make it right through my actions, not just this message. ♡</p>
+  `;
+
+  go(8);
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+}
+
+function reveal() {
+  document.getElementById('secretText')
+    .classList.remove('hidden');
+}
+
+function copyLetter() {
+  const text =
+    document.getElementById('finalLetter').innerText +
+    '\n\n' +
+    document.getElementById('secretText').innerText;
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text)
+      .then(() => {
+        document.getElementById('copyStatus').textContent =
+          'COPIED!! ready to send ♡';
+      })
+      .catch(() => fallback(text));
+  } else {
+    fallback(text);
+  }
+}
+
+function fallback(text) {
+  const textarea = document.createElement('textarea');
+
+  textarea.value = text;
+  document.body.appendChild(textarea);
+  textarea.select();
+
+  try {
+    document.execCommand('copy');
+
+    document.getElementById('copyStatus').textContent =
+      'COPIED!! ready to send ♡';
+  } catch (error) {
+    document.getElementById('copyStatus').textContent =
+      'please select and copy the message manually ♡';
+  }
+
+  textarea.remove();
+}
+
+function restart() {
+  current = 1;
+  promiseList = [];
+  ending = '';
+  feeling = '';
+  affection = '';
+  hearts = 0;
+
+  document.querySelectorAll('.section').forEach(section => {
+    section.classList.add('hidden');
+  });
+
+  document.getElementById('s1').classList.remove('hidden');
+
+  document.querySelectorAll('.selected').forEach(button => {
+    button.classList.remove('selected');
+  });
+
+  document.querySelectorAll('.heart').forEach(button => {
+    button.classList.remove('found');
+    button.textContent = '♡';
+  });
+
+  document.getElementById('heartNext').disabled = true;
+  document.getElementById('heartCount').textContent =
+    '0 / 5 hearts collected';
+
+  document.getElementById('promiseCount').textContent =
+    '0 promises selected ♡';
+
+  document.getElementById('endingPreview').textContent =
+    'pick your answer, sweetheart.';
+
+  document.getElementById('feelingNote').textContent =
+    "whatever you feel, i'll respect it. ♡";
+
+  document.getElementById('secretText').classList.add('hidden');
+
+  document.getElementById('finalLetter').innerHTML = '';
+
+  document.getElementById('copyStatus').textContent =
+    'made with a lot of sorrys and love.';
+
+  document.getElementById('bar').style.width = '0%';
+  document.getElementById('part').textContent = 'PART 01 / 08';
+  document.getElementById('percent').textContent = '0%';
+
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+</script>
+
+</body>
+</html>
